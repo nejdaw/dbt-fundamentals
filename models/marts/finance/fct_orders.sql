@@ -1,7 +1,7 @@
 with
     orders as (select * from {{ ref("stg_jaffle_shop__orders") }}),
 
-    payments as (select * from {{ ref("stg_stripe__payments") }}),
+    payments as (select * from {{ ref("stg_stripe__payment") }}),
 
     order_payments as (
         select order_id, sum(case when status = 'success' then amount end) as amount
